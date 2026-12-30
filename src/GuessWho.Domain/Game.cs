@@ -40,7 +40,11 @@ public sealed class Game
     public void ToggleElimination(Guid playerId, Guid characterId)
     {
         var player = RequireActivePlayer(playerId);
-        if (!_characters.ContainsKey(characterId)) throw new ArgumentException("Unknown character.", nameof(characterId));
+        if (!_characters.ContainsKey(characterId))
+        {
+            throw new ArgumentException("Unknown character.", nameof(characterId));
+        }
+
         player.ToggleElimination(characterId);
     }
 
